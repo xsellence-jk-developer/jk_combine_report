@@ -1,0 +1,170 @@
+<odoo>
+    <template id="combine_web">
+        <html>
+            <head>
+                <title>Combine Report</title>
+            </head>
+            <body>
+
+                <style>
+                    .param_left_space {
+                    padding-left: 10px;
+                    }
+                </style>
+
+
+                <!-- CVC Test -->
+                <!-- New page -->
+                <t t-if="cvc_tests">
+                    <t t-foreach="cvc_tests" t-as="cvc_test">
+                        <t t-set="test" t-value="cvc_test.get('test').test_id"/>
+                        <t t-set="critearea_ids" t-value="cvc_test.get('critearea_ids')"/>
+
+                        <p>***CVC Test***</p>
+                        <hr/>
+
+                        <!-- Header info -->
+                        <div>Patient/Header info</div>
+                        <hr/>
+
+                        <!-- Category name -->
+                        <div>
+                            <t t-esc="cvc_test.get('category_name')"/>
+                        </div>
+                        <hr/>
+
+                        <!-- Test name -->
+                        <div>
+                            <b>
+                                <t t-esc="test.name"/>
+                            </b>
+                        </div>
+
+                        <!-- Parameters -->
+                        <t t-foreach="critearea_ids" t-as="cri">
+                            <t t-if="cri.display_type == 'line_section'">
+                                <div style="padding-left: 10px;">
+                                    <b>
+                                        <t t-esc="cri.name"/>
+                                    </b>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div style="padding-left: 10px;">
+                                    <t t-esc="cri.name"/>
+                                </div>
+                            </t>
+                        </t>
+
+                    </t>
+
+                </t>
+                <!-- End CVC test -->
+                <!-- End CVC test -->
+
+
+                <!-- Vitamin D 25 test -->
+                <!-- Vitamin D 25 test -->
+                <t t-if="vitamin_d_tests">
+                    <t t-foreach="vitamin_d_tests" t-as="vitd_test">
+                        <t t-set="test" t-value="vitd_test.get('test').test_id"/>
+                        <t t-set="critearea_ids" t-value="vitd_test.get('critearea_ids')"/>
+
+                        <br/>
+                        <br/>
+                        <br/>
+                        <hr/>
+                        <p>***Vitamin D 25 test***</p>
+                        <hr/>
+
+                        <!-- Header info -->
+                        <div>Patient/Header info</div>
+                        <hr/>
+
+                        <!-- Category name -->
+                        <div>
+                            <t t-esc="vitd_test.get('category_name')"/>
+                        </div>
+                        <hr/>
+
+                        <!-- Test name (No need) -->
+
+                        <!-- Parameters -->
+                        <t t-foreach="critearea_ids" t-as="cri">
+
+                            <div>
+                                <b>
+                                    <t t-esc="cri.name"/>
+                                </b>
+                            </div>
+                        </t>
+
+                    </t>
+
+                </t>
+                <!-- End Vitamin D 25 test -->
+                <!-- End Vitamin D 25 test -->
+
+                <!-- Normal test -->
+                <!-- Normal test -->
+                <!-- New page for every category -->
+                <t t-if="filtered_tests">
+
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <div>********** Normal Test **********</div>
+                    <t t-foreach="filtered_tests.items()" t-as="item">
+
+                        <t t-set="category_name" t-value="item[0]"/>
+                        <t t-set="tests" t-value="item[1]"/>
+
+                        <!-- Take a new page -->
+
+                        <!-- Header info -->
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div>Patient/Header info</div>
+                        <hr/>
+
+                        <!-- Category name -->
+                        <div>
+                            <t t-esc="category_name"/>
+                        </div>
+                        <hr/>
+
+                        <!-- Parameters -->
+                        <t t-foreach="tests" t-as="test">
+                            <t t-set="critearea_ids" t-value="test.get('critearea_ids')"/>
+                            <t t-set="section" t-value="False"/>
+
+                            <t t-foreach="critearea_ids" t-as="cri">
+                                <t t-if="cri.display_type == 'line_section'">
+                                    <t t-set="section" t-value="True"/>
+                                    <div>
+                                        <b>
+                                            <t t-esc="cri.name"/>
+                                        </b>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div t-att-class="'param_left_space' if section else ''">
+                                        <t t-esc="cri.name"/>
+                                    </div>
+                                </t>
+                            </t>
+                        </t>
+
+                    </t>
+
+                </t>
+                <!-- End Normal test -->
+                <!-- End Normal test -->
+
+
+            </body>
+        </html>
+    </template>
+</odoo>

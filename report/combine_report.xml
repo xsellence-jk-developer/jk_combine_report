@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_euro_bank_statement_combine4" model="report.paperformat">
+        <field name="name">A4 - statement</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">45</field>
+        <field name="margin_bottom">50</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_combine_report" model="ir.actions.report">
+        <field name="name">Combine Report</field>
+        <field name="model">jk.combine.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jk_combine_report.combine_report</field>
+        <field name="report_file">jk_combine_report.combine_report</field>
+        <field name="print_report_name">'Sales - %s' % (object.name)</field>
+        <field name="binding_model_id" eval="False"/>
+        <field name="paperformat_id" ref="jk_combine_report.paperformat_euro_bank_statement_combine4"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="investigation">
+
+        <style>
+            .table_investigation td {
+            padding: 0.1rem 0.1rem !important;
+            }
+            .inv_title {
+            border-bottom: 1px solid #e0e0e0;
+            }
+            .text-right {text-align: right}
+        </style>
+
+        <div t-if="first_lab_request and first_lab_request.patient_id" class="page">
+            <t t-set="patient_id" t-value="first_lab_request.patient_id"/>
+            <t t-set="lr" t-value="first_lab_request"/>
+            <t t-set="first_sample" t-value="lr.sample_ids[0]"/>
+
+            <div class="text-center inv_title" style="font-size: 20px; text-transform: uppercase;">
+                INVESTIGATION REPORT
+            </div>
+
+            <table class="o_has_total_table table o_main_table table-borderless table_investigation">
+                <tr>
+                    <td>
+                        <div>
+                            <b>Lab ID:</b>
+                            <t t-esc="lr.name"/>
+                        </div>
+                        <div>
+                            <b>Name:</b>
+                            <t t-esc="lr.patient_id.name"/>
+                        </div>
+                        <div>
+                            <strong>Age:</strong>
+                            <t t-esc="lr.patient_age"/>
+                        </div>
+                        <div>
+                            <strong>Referred By:</strong>
+                            <t t-esc="lr.physician_id.name if lr.physician_id else ''"/>
+                        </div>
+                        <div>
+                            <strong>Phone:</strong>
+                            <t t-esc="lr.patient_id.phone"/>
+                        </div>
+                        <div>
+                            <strong>Sample ID:</strong>
+                            <t t-esc="lab_sample_strings"/> <!-- data coming from parent tmp -->
+                        </div>
+                    </td>
+                    <td class="text-right">
+                        <div class="" style="display: inline-block; text-align: left;">
+                            <div>
+                                <strong>Receipt No:</strong>
+                                <t t-esc="lr.invoice_ids[0].name if lr.invoice_ids else ''"/>
+                            </div>
+                            <div>
+                                <b>UHID:</b>
+                                <t t-esc="lr.patient_code"/>
+                            </div>
+                            <div>
+                                <strong>Gender:</strong>
+                                <span style="text-transform: capitalize;">
+                                    <t t-esc="'%s' % lr.patient_id.gender if lr.patient_id else ''"/>
+                                </span>
+                            </div>
+                            <div>
+                                <strong>Sample Date:</strong>
+                                <t t-esc="first_sample.date.strftime('%d/%m/%y')"/>
+                            </div>
+                            <div>
+                                <strong>Result Date:</strong>
+                                <t t-if="lr.result_date">
+                                    <t t-esc="lr.result_date.strftime('%d/%m/%y')"/>
+                                </t>
+                            </div>
+                            <div>
+                                <strong>Delivery Date:</strong>
+                                <t t-if="lr.delivery_date">
+                                    <t t-esc="lr.delivery_date.strftime('%d/%m/%y')"/>
+                                </t>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </template>
+
+    <template id="footer">
+
+        <!-- Footer printed by later -->
+        <div class="footer"
+             style="font-size: 10px; text-align: center;">
+
+            <!-- footer, Doctors -->
+            <table border="0" class="table table-borderless"
+                   style="width: 100%; font-size: 12px; border: none; border-collapse: separate;">
+                <tr>
+                    <td style="width: 29%;">
+                        <img src="/jk_combine_report/static/img/polash.png"/>
+                        <br/>
+                        <strong>Md. Ahsan Habib Polash</strong>
+                        <div>Clinical Biochemist &amp; Lab Incharge</div>
+                        <div>Health Revolution Ltd</div>
+                        <br/>
+                        <div style="font-size: 12px;">Note: This is an electronic signature valid document</div>
+                    </td>
+                    <td style="width: 33%;">
+                        <img src="/jk_combine_report/static/img/rakib.png"/>
+                        <br/>
+                        <strong>Dr. Raquibul Hasan Kazal</strong>
+                        <div>MBBS, BCS(Health) MD(Pathology)</div>
+                        <div>Assistant Professor(Pathology), SSMC</div>
+                        <div>Consultant Pathologist,</div>
+                        <div>Health Revolution Ltd</div>
+                    </td>
+                    <td style="width: 38%;">
+                        <img src="/jk_combine_report/static/img/rajib.png"/>
+                        <br/>
+                        <strong>Dr. Sarwar Jahan Rajib</strong>
+                        <div>MBBS, BCS(Health) MD(Hematology)</div>
+                        <div>Consultant(Hematology), Health Revolution Ltd</div>
+                        <div>National Institute of Cancer Research and Hospital, Mohakhali, Dhaka</div>
+                    </td>
+                </tr>
+            </table>
+
+            <table class="table table-borderless o_main_table small mb-5 mt-3"
+                   style="border-top: 1px solid #000; width: 100%; font-size: 13px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 100px;">
+                <td style="width: 33%; text-align: left; flex: 1;">
+                    <strong>Printed By:</strong>
+                    <t t-esc="user.name"/>
+                </td>
+                <td style="width: 33%; text-align: center; flex: 1;">
+                    <!--<strong>Prepared By:</strong>-->
+                    <!--<t t-esc="lr.physician_id.name if lr.physician_id else ''"/>-->
+                </td>
+                <td style="width: 33%; text-align: right; flex: 1;">
+                    <strong>Printed Date:</strong>
+                    <!--<t t-esc="datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')"/>-->
+                    <t t-if="first_lab_request and first_lab_request.result_date">
+                        <t t-esc="first_lab_request.result_date.strftime('%d/%m/%y')"/>
+                    </t>
+                </td>
+            </table>
+        </div>
+    </template>
+
+    <template id="combine_report">
+
+        <t t-call="web.html_container">
+
+            <style>
+                .param_left_space {
+                padding-left: 10px;
+                }
+            </style>
+
+            <!-- Normal test -->
+            <!-- Normal test -->
+            <!-- New page for every category, CBC, Vitamin -->
+            <t t-if="filtered_tests">
+                <t t-foreach="filtered_tests.items()" t-as="item">
+
+                    <t t-set="category_name" t-value="item[0]"/>
+                    <t t-set="combine_tests" t-value="item[1]"/>
+                    <t t-set="single_page_tests" t-value="combine_tests.get('single_page_tests')"/>
+                    <t t-set="common_tests" t-value="combine_tests.get('common_tests')"/>
+
+                    <!-- Render single page test -->
+                    <t t-foreach="single_page_tests" t-as="single_test">
+                        <t t-set="critearea_ids" t-value="single_test.get('critearea_ids')"/>
+                        <t t-set="test_code" t-value="single_test.get('test_code')"/>
+                        <t t-set="lab_sample_strings" t-value="single_test.get('lab_sample_strings')"/>
+                        <t t-call="web.basic_layout"> <!-- Take new page -->
+                            <style>
+                                .table, .table th, .table td, table, th, td {
+                                border: none !important;
+                                }
+                                .table_result td {
+                                padding: 0rem 0rem !important;
+                                }
+                                .table_result {
+                                font-size: 14px;
+                                }
+                                .table_result_cbc {
+                                font-size: 16px !important;
+                                }
+                                .table > :not(caption) > * > * {
+                                padding: 0rem 0rem;
+                                }
+                            </style>
+                            <div class="page">
+                                <div class="oe_structure"/>
+                                <!-- Content -->
+                                <div class="mt-4">
+                                    <!-- Investigation -->
+                                    <t t-call="jk_combine_report.investigation"/>
+
+                                    <!-- Category -->
+                                    <style>
+                                        .cat {
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
+                                        }
+                                    </style>
+
+                                    <style>
+                                        .cat {
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
+                                        }
+                                        .param_left_space {
+                                        padding-left: 10px;
+                                        }
+                                    </style>
+
+                                    <t t-set="cat"
+                                       t-value="request.env['acs.laboratory.test.category'].search([('name', '=', category_name)])"/>
+                                    <t t-if="cat">
+                                        <div class="text-center cat">
+                                            <div style="font-size: 20px; text-transform: uppercase;">
+                                                <t t-esc="cat.name"/>
+                                            </div>
+                                            <div style="color: gray;">
+                                                <t t-esc="cat.short_description"/>
+                                            </div>
+                                        </div>
+                                    </t>
+
+                                    <!-- Result -->
+                                    <div class="r-border-top text-center2 py-2">
+                                        <table style="margin-top: 10px;"
+                                               t-att-class="'table table-borderless o_main_table small table_result' if test_code == 'CBC' else 'table table-borderless o_main_table small table_result table_result_cbc'">
+                                            <tr>
+                                                <th style="font-weight: bold !important;">
+                                                    Investigation
+                                                </th>
+                                                <th style="font-weight: bold !important;">
+                                                    Result
+                                                </th>
+                                                <th style="font-weight: bold !important;">
+                                                    Unit
+                                                </th>
+                                                <th style="font-weight: bold !important;">
+                                                    Reference Value
+                                                </th>
+                                            </tr>
+
+                                            <!--Single page Test Parameters-->
+                                            <t t-set="section" t-value="False"/>
+                                            <t t-set="cbc_print" t-value="False"/>
+                                            <t t-foreach="critearea_ids" t-as="cri">
+                                                <t t-if="cri.display_type == 'line_section'">
+                                                    <t t-set="section" t-value="True"/>
+                                                    <tr>
+                                                        <td style="text-align: left;">
+                                                            <t t-if="test_code == 'CBC' and not cbc_print">
+                                                                <t t-set="cbc_print" t-value="True"/>
+                                                                <div style="padding-top: 8px;">
+                                                                    <b>CBC</b>
+                                                                    <br/>
+                                                                </div>
+                                                            </t>
+                                                            <div style="padding-top: 8px;">
+                                                                <b t-esc="cri.name"/>
+                                                            </div>
+                                                        </td>
+                                                        <td style="text-align: left;"></td>
+                                                        <td style="text-align: left;"></td>
+                                                        <td style="text-align: left;"></td>
+                                                    </tr>
+                                                </t>
+                                                <t t-else="">
+                                                    <tr>
+                                                        <td style="text-align: left;">
+                                                            <span t-att-class="'param_left_space' if section else ''"
+                                                                  t-att-style="'font-weight: bold' if len(critearea_ids) == 1 else ''"
+                                                                  t-esc="cri.name"/>
+                                                        </td>
+                                                        <td style="text-align: left;">
+                                                            <t t-esc="cri.result"/>
+                                                        </td>
+                                                        <td style="text-align: left;">
+                                                            <t t-esc="cri.lab_uom_id.name if cri.lab_uom_id else ''"/>
+                                                        </td>
+                                                        <td style="text-align: left;">
+                                                            <t t-esc="cri.reference_value"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <!-- End Test and parameters -->
+
+                                        </table>
+
+                                    </div>
+
+
+                                </div>
+
+                                <t t-call="jk_combine_report.footer"/>
+
+                            </div> <!-- End page -->
+                        </t>
+                    </t> <!-- End single_page_tests -->
+
+                    <!-- Render common page test -->
+                    <t t-if="common_tests">
+                        <t t-call="web.basic_layout"> <!-- Take new page -->
+                            <style>
+                                .table, .table th, .table td, table, th, td {
+                                border: none !important;
+                                }
+                                .table_result td {
+                                padding: 0rem 0rem !important;
+                                }
+                                .table_result {
+                                font-size: 16px;
+                                }
+                                .table > :not(caption) > * > * {
+                                padding: 0rem 0rem;
+                                }
+                            </style>
+                            <div class="page">
+                                <div class="oe_structure"/>
+                                <!-- Content -->
+                                <div class="mt-4">
+
+                                    <!-- Investigation -->
+                                    <t t-call="jk_combine_report.investigation"/>
+
+                                    <!-- Category -->
+                                    <style>
+                                        .cat {
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
+                                        }
+                                        .cat {
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
+                                        }
+                                        .param_left_space {
+                                        padding-left: 10px;
+                                        }
+                                    </style>
+
+                                    <t t-set="cat"
+                                       t-value="request.env['acs.laboratory.test.category'].search([('name', '=', category_name)])"/>
+                                    <t t-if="cat">
+                                        <div class="text-center cat">
+                                            <div style="font-size: 20px; text-transform: uppercase;">
+                                                <t t-esc="cat.name"/>
+                                            </div>
+                                            <div style="color: gray;">
+                                                <t t-esc="cat.short_description"/>
+                                                <!--Estimation are carried out by Cobas C311, Siemens Dimension
+                                                EXL200, Atellica
+                                                Solution CI1900 Auto Chemistry Analyzer-->
+                                            </div>
+                                        </div>
+                                    </t>
+
+                                    <!-- Result -->
+                                    <div class="r-border-top text-center2 py-2">
+                                        <table style="margin-top: 10px;"
+                                               class="table table-borderless o_main_table small table_result">
+                                            <tr>
+                                                <th style="font-weight: bold !important;">
+                                                    <b>Investigation</b>
+                                                </th>
+                                                <th style="font-weight: bold !important;">
+                                                    Result
+                                                </th>
+                                                <th style="font-weight: bold !important;">
+                                                    Unit
+                                                </th>
+                                                <th style="font-weight: bold !important;">
+                                                    Reference Value
+                                                </th>
+                                            </tr>
+                                            <t t-foreach="common_tests" t-as="common_test">
+                                                <t t-set="critearea_ids" t-value="common_test.get('critearea_ids')"/>
+                                                <t t-set="lab_sample_strings"
+                                                   t-value="common_test.get('lab_sample_strings')"/>
+
+                                                <!-- common page Test Parameters -->
+                                                <t t-set="section" t-value="False"/>
+                                                <t t-foreach="critearea_ids" t-as="cri">
+                                                    <t t-if="cri.display_type == 'line_section'">
+                                                        <t t-set="section" t-value="True"/>
+                                                        <tr>
+                                                            <td style="text-align: left;">
+                                                                <div class="test" style="padding-top: 8px;">
+                                                                    <b t-esc="cri.name"/>
+                                                                </div>
+                                                            </td>
+                                                            <td style="text-align: left;"/>
+                                                            <td style="text-align: left;"/>
+                                                            <td style="text-align: left;"/>
+                                                        </tr>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <tr>
+                                                            <td style="text-align: left;">
+                                                                <span t-att-class="'param_left_space' if section else ''"
+                                                                      t-esc="cri.name"/>
+                                                            </td>
+                                                            <td style="text-align: left;">
+                                                                <t t-esc="cri.result"/>
+                                                            </td>
+                                                            <td style="text-align: left;">
+                                                                <t t-esc="cri.lab_uom_id.name if cri.lab_uom_id else ''"/>
+                                                            </td>
+                                                            <td style="text-align: left;">
+                                                                <t t-esc="cri.reference_value"/>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+                                                </t>
+                                                <!-- End Test and parameters -->
+                                            </t>
+
+                                        </table>
+
+                                    </div> <!-- End Result -->
+
+
+                                </div>
+
+                                <t t-call="jk_combine_report.footer"/>
+
+                            </div> <!-- End page -->
+                        </t>
+                    </t>
+
+
+                </t> <!-- End filtered_tests -->
+
+            </t>
+            <!-- End Normal test -->
+            <!-- End Normal test -->
+
+        </t> <!-- End web.html_container -->
+
+    </template>
+
+</odoo>

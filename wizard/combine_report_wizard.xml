@@ -1,0 +1,76 @@
+<odoo>
+    <!-- Form view of jk.combine.report.wizard -->
+    <record model="ir.ui.view" id="jk_combine_report_wizard_form_id">
+        <field name="name">Product Sale Report</field>
+        <field name="model">jk.combine.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <!--<header>
+                    <button name="approve"
+                            type="object"
+                            string="Approve"
+                            class="btn btn-primary"
+                            attrs="{'invisible':[('state','=', 'approve')]}"/>
+                    <button name="cancel"
+                            type="object"
+                            string="Cancel"
+                            class="btn btn-danger"
+                            attrs="{'invisible':[('state','=', 'cancel')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>-->
+                <sheet>
+                    <!--<div class="oe_title">-->
+                    <!--    <h1>-->
+                    <!--        <field name="sequence" readonly="1"/>-->
+                    <!--    </h1>-->
+                    <!--</div>-->
+                    <group>
+                        <group>
+                            <!-- <field name="category_id"/>-->
+                            <field name="filter_by"/>
+                            <field name="lab_request_id" invisible="filter_by != 'lab_request'"/>/>
+                            <field name="patient_id" invisible="filter_by != 'patient'"/>
+                            <field name="start_date" invisible="filter_by != 'patient'"/>
+                            <field name="end_date" invisible="filter_by != 'patient'"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <!--<notebook>
+                        <page string="xxxx">
+                            <group>
+                                <group>
+                                    <field name="xxxx"/>
+                                </group>
+                                <group>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="xxxx">
+                            <group>
+                                <group>
+                                    <field name="xxxx"/>
+                                </group>
+                                <group>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>-->
+                </sheet>
+                <footer>
+                    <button name="print_jk_combine_report" type="object" string="Show Report" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action view of pos.order.tpp.wizard -->
+    <record model="ir.actions.act_window" id="jk_combine_report_wizard_action_id">
+        <field name="name">Combine Report</field>
+        <field name="res_model">jk.combine.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

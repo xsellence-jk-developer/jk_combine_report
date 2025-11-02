@@ -1,0 +1,7 @@
+<odoo>
+    <menuitem id="combine_report_menu_id"
+              name="Combine Report"
+              parent="acs_laboratory.menu_laboratory_report"
+              action="jk_combine_report_wizard_action_id"
+              sequence="0"/>
+</odoo>
