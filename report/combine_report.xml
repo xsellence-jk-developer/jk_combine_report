@@ -33,15 +33,15 @@
 
         <style>
             .table_investigation td {
-                padding: 0.0rem 0.0rem !important;
+            padding: 0.0rem 0.0rem !important;
             }
 
             .inv_title {
-                border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
             }
 
             .text-right {
-                text-align: right
+            text-align: right
             }
         </style>
 
@@ -100,12 +100,16 @@
                             </div>
                             <div>
                                 <strong>Sample Date:</strong>
-                                <t t-esc="first_sample.date.strftime('%d/%m/%y')"/>
+                                <!-- Before <t t-esc="first_sample.date.strftime('%d/%m/%y')"/> -->
+                                <t t-if="first_sample.collection_date">
+                                    <t t-esc="(first_sample.collection_date + relativedelta(hours=6)).strftime('%d/%m/%y %I:%M %p')"/>
+                                </t>
                             </div>
                             <div>
                                 <strong>Result Date:</strong>
                                 <t t-if="lr.result_date">
-                                    <t t-esc="lr.result_date.strftime('%d/%m/%y')"/>
+                                    <!-- <t t-esc="lr.result_date.strftime('%d/%m/%y')"/>-->
+                                    <t t-esc="(lr.result_date + relativedelta(hours=6)).strftime('%d/%m/%y %I:%M %p')"/>
                                 </t>
                             </div>
                             <!--<div>
@@ -187,7 +191,7 @@
 
             <style>
                 .param_left_space {
-                    padding-left: 10px;
+                padding-left: 10px;
                 }
             </style>
 
@@ -210,23 +214,23 @@
                         <t t-call="web.basic_layout"> <!-- Take new page -->
                             <style>
                                 .table, .table th, .table td, table, th, td {
-                                    border: none !important;
+                                border: none !important;
                                 }
 
                                 .table_result td {
-                                    padding: 0rem 0rem !important;
+                                padding: 0rem 0rem !important;
                                 }
 
                                 .table_result {
-                                    font-size: 14px;
+                                font-size: 14px;
                                 }
 
                                 .table_result_cbc {
-                                    font-size: 16px !important;
+                                font-size: 16px !important;
                                 }
 
                                 .table > :not(caption) > * > * {
-                                    padding: 0rem 0rem;
+                                padding: 0rem 0rem;
                                 }
                             </style>
                             <div class="page">
@@ -239,19 +243,19 @@
                                     <!-- Category -->
                                     <style>
                                         .cat {
-                                            border-top: 1px solid #e0e0e0;
-                                            border-bottom: 1px solid #e0e0e0;
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
                                         }
                                     </style>
 
                                     <style>
                                         .cat {
-                                            border-top: 1px solid #e0e0e0;
-                                            border-bottom: 1px solid #e0e0e0;
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
                                         }
 
                                         .param_left_space {
-                                            padding-left: 10px;
+                                        padding-left: 10px;
                                         }
                                     </style>
 
@@ -350,19 +354,19 @@
                         <t t-call="web.basic_layout"> <!-- Take new page -->
                             <style>
                                 .table, .table th, .table td, table, th, td {
-                                    border: none !important;
+                                border: none !important;
                                 }
 
                                 .table_result td {
-                                    padding: 0rem 0rem !important;
+                                padding: 0rem 0rem !important;
                                 }
 
                                 .table_result {
-                                    font-size: 16px;
+                                font-size: 16px;
                                 }
 
                                 .table > :not(caption) > * > * {
-                                    padding: 0rem 0rem;
+                                padding: 0rem 0rem;
                                 }
                             </style>
                             <div class="page">
@@ -376,19 +380,19 @@
                                     <!-- Category -->
                                     <style>
                                         .cat {
-                                            border-top: 1px solid #e0e0e0;
-                                            border-bottom: 1px solid #e0e0e0;
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
                                         }
                                     </style>
 
                                     <style>
                                         .cat {
-                                            border-top: 1px solid #e0e0e0;
-                                            border-bottom: 1px solid #e0e0e0;
+                                        border-top: 1px solid #e0e0e0;
+                                        border-bottom: 1px solid #e0e0e0;
                                         }
 
                                         .param_left_space {
-                                            padding-left: 10px;
+                                        padding-left: 10px;
                                         }
                                     </style>
 
