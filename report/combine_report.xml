@@ -262,14 +262,14 @@
                                             <div style="font-size: 16px; text-transform: uppercase;">
                                                 <t t-esc="cat.name"/>
                                             </div>
-                                            <div style="color: gray;">
+                                            <div style="color: gray; line-height: 16px; padding-bottom: 5px">
                                                 <t t-esc="cat.short_description"/>
                                             </div>
                                         </div>
                                     </t>
 
                                     <!-- Result -->
-                                    <div class="r-border-top text-center2 py-2">
+                                    <div class="r-border-top text-center2">
                                         <table style="margin-top: 10px;"
                                                t-att-class="'table table-borderless o_main_table small table_result' if test_code == 'CBC' else 'table table-borderless o_main_table small table_result table_result_cbc'">
                                             <tr>
@@ -424,6 +424,15 @@
                                                     Reference Value
                                                 </th>
                                             </tr>
+
+                                            <!-- Empty space -->
+                                            <tr>
+                                                <td style="text-align: left; visibility: hidden; font-size: 6px;">-</td>
+                                                <td style="text-align: left; visibility: hidden; font-size: 6px;">-</td>
+                                                <td style="text-align: left; visibility: hidden; font-size: 6px;">-</td>
+                                                <td style="text-align: left; visibility: hidden; font-size: 6px;">-</td>
+                                            </tr>
+
                                             <t t-foreach="common_tests" t-as="common_test">
                                                 <t t-set="critearea_ids" t-value="common_test.get('critearea_ids')"/>
                                                 <t t-set="lab_sample_strings"
